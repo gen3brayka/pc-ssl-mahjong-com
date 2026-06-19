@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gen3brayka.github.io/pc-ssl-mahjong-com/sitemap.xml

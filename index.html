@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>站点说明 · 麻将胡了 · 产品介绍页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f5f7;
+            color: #1e1e2f;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* hero */
+        .hero {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9eaed;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1a1a2e;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #4a4a5e;
+            max-width: 640px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #eef0f3;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #3a3a4e;
+            border: 1px solid #d9dbe0;
+            letter-spacing: 0.3px;
+        }
+
+        /* 卡片 */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #e2e4e9;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 480;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #1f1f32;
+            border-bottom: 1px solid #eef0f4;
+            padding-bottom: 0.5rem;
+        }
+
+        .card-title span {
+            background: #dde0e6;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.6rem;
+            color: #2e2e42;
+            font-weight: 400;
+            margin-left: 0.3rem;
+        }
+
+        .card p, .card li {
+            color: #2d2d40;
+            font-size: 1rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .feature-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .feature-item {
+            flex: 1 1 180px;
+            background: #f8f9fb;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            border: 1px solid #e8eaee;
+        }
+
+        .feature-item strong {
+            display: block;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: #14141f;
+        }
+
+        .feature-item small {
+            color: #4f4f68;
+            font-size: 0.9rem;
+        }
+
+        .inline-link {
+            color: #1f4a7a;
+            text-decoration: none;
+            border-bottom: 1px solid #bed0e3;
+            transition: border-color 0.15s, color 0.15s;
+            font-weight: 440;
+        }
+
+        .inline-link:hover {
+            color: #0e2d4f;
+            border-bottom-color: #0e2d4f;
+        }
+
+        .btn-soft {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: #eef1f6;
+            border: 1px solid #d1d4db;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #27273b;
+            cursor: default;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .faq-slim {
+            margin-top: 0.3rem;
+        }
+
+        .faq-slim dt {
+            font-weight: 470;
+            margin-top: 0.8rem;
+            color: #1d1d30;
+        }
+
+        .faq-slim dd {
+            margin-left: 0.2rem;
+            color: #3f3f56;
+            padding-left: 0.6rem;
+            border-left: 2px solid #e0e2e8;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #dbdde3;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5f5f78;
+        }
+
+        .footer-note a {
+            color: #3b5e7e;
+            text-decoration: none;
+            border-bottom: 1px dotted #b2bfcf;
+        }
+
+        .footer-note a:hover {
+            color: #172b3f;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 1.3rem 1.2rem;
+            }
+            .feature-flex {
+                gap: 0.8rem;
+            }
+            .feature-item {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .card-grid {
+                gap: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- hero -->
+    <header class="hero">
+        <h1>麻将胡了 · 站点介绍</h1>
+        <p class="sub">一份关于 <a href="https://pc-ssl-mahjong.com" class="inline-link">麻将胡了</a> 的简明说明页，整理自产品视角：摘要、亮点、使用场景与可信说明。</p>
+        <span class="tagline">清晰 · 平实 · 产品说明式</span>
+    </header>
+
+    <!-- 摘要与基础介绍 -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-title">📋 摘要 · 关于本站</div>
+            <p><a href="https://pc-ssl-mahjong.com" class="inline-link">麻将胡了</a> 是一个以经典麻将元素为主题的在线产品空间。平台围绕“胡牌”这一核心场景，提供规则参考、牌型展示与对战节奏说明。适合对麻将规则有一定了解的玩家查阅，也欢迎新接触麻将的爱好者浏览基础说明。整体内容偏向整理与展示，不涉及实时对局或资金结算。</p>
+            <p style="margin-top: 0.6rem;">本站内容保持稳定更新，以清晰的信息结构帮助用户快速找到所需内容。所有说明均基于通用麻将规则整理，并加入部分变体注解。</p>
+        </div>
+
+        <!-- 亮点 + 特点 -->
+        <div class="card">
+            <div class="card-title">✨ 亮点与特点 <span>产品侧</span></div>
+            <div class="feature-flex">
+                <div class="feature-item">
+                    <strong>🗂️ 结构清晰</strong>
+                    <small>牌型分类、番种速查、胡牌条件以卡片和表格组织，一目了然。</small>
+                </div>
+                <div class="feature-item">
+                    <strong>📘 规则说明</strong>
+                    <small>涵盖国标、日本立直、广东等主流规则的基本术语和胡牌逻辑。</small>
+                </div>
+                <div class="feature-item">
+                    <strong>🎯 场景化指引</strong>
+                    <small>针对不同玩法偏好提供阅读路径，例如速成、进阶、变体玩法。</small>
+                </div>
+                <div class="feature-item">
+                    <strong>🔍 内容克制</strong>
+                    <small>不包含夸张承诺或诱导性表述，仅呈现可验证的规则与牌型信息。</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用建议 & 场景 -->
+        <div class="card">
+            <div class="card-title">🃏 使用建议 · 适合这些场景</div>
+            <ul>
+                <li>想系统了解麻将胡牌条件与番种组合的玩家，可浏览站点内的牌型总览。</li>
+                <li>线下牌局前快速确认某些特殊牌型（如七对、清一色、国士无双）的成立条件。</li>
+                <li>对麻将变体规则（如红中、百搭、花牌）感兴趣，可查阅变体注解分区。</li>
+                <li>新玩家入门：建议从“基础胡牌结构”开始，再逐步阅读番种说明。</li>
+                <li>规则对比：站点整理了不同规则下的番种差异，方便横向参考。</li>
+            </ul>
+            <div style="margin-top: 0.8rem; background: #f4f5f9; padding: 0.6rem 1rem; border-radius: 20px; font-size: 0.9rem; border:1px solid #e2e4ea;">
+                💡 提示：内容以信息整理为主，不构成任何形式的对局建议或胜负保证。
+            </div>
+        </div>
+
+        <!-- 可信说明 + FAQ摘要 -->
+        <div class="card">
+            <div class="card-title">📌 可信但克制的说明</div>
+            <p><a href="https://pc-ssl-mahjong.com" class="inline-link">麻将胡了</a> 的内容来源以公开麻将文献、牌谱及通用规则为基础，经整理后呈现。站点不提供实时对战、支付或社交功能，仅作为规则与牌型参考页面。所有说明均保持客观，不暗示胜率、技巧保证或任何形式的收益。如有规则争议，建议以当地官方或赛事规则为准。</p>
+            <p style="margin-top: 0.6rem;">我们不会收集用户的个人对局数据，也不设置用户注册或评论功能。页面内不含第三方广告或跳转链接（除本站域名外）。</p>
+
+            <dl class="faq-slim" style="margin-top: 1rem;">
+                <dt>❓ FAQ 摘要</dt>
+                <dd><strong>Q：网站需要下载或安装吗？</strong> 不需要，纯网页浏览，适配桌面与移动端。</dd>
+                <dd><strong>Q：内容多久更新一次？</strong> 大约每两周整理一次，主要更新番种示例与变体说明。</dd>
+                <dd><strong>Q：可以引用站内内容吗？</strong> 可以，请注明参考来源为麻将胡了规则页。</dd>
+                <dd><strong>Q：是否有客服或反馈渠道？</strong> 目前以邮件联系为主，页面底部有联系方式（暂不公开显示）。</dd>
+            </dl>
+            <div style="margin-top: 0.5rem; font-size: 0.85rem; color: #4e4e67; border-left: 2px solid #ced2db; padding-left: 1rem;">
+                ⚖️ 本页面所有描述基于产品实际功能，无夸大或模糊表述。
+            </div>
+        </div>
+    </div>
+
+    <!-- 附加：一个安静的提示区块 -->
+    <div style="background: #f8f9fc; border: 1px solid #e1e3ea; border-radius: 30px; padding: 1rem 1.8rem; text-align: center; margin: 0.5rem 0 1rem;">
+        <span style="color: #3d3d57; font-size: 0.95rem;">🀄 内容方向：产品说明式 · 摘要 · 亮点 · 使用建议 · 可信说明</span>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+        <p>基于产品整理 · 页面内容仅供说明参考 · 具体规则请以实际版本为准</p>
+        <p style="margin-top: 0.3rem;">主要链接：<a href="https://pc-ssl-mahjong.com">麻将胡了</a> · 内容持续完善中</p>
+        <p style="margin-top: 0.8rem; font-size: 0.75rem; color: #6c6c84;">© 信息页 · 非官方站点 · 无诱导内容</p>
+    </div>
+</div>
+</body>
+</html>
